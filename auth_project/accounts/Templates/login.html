@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign In{% endblock %}
+
+{% block content %}
+    <h1>Welcome Back</h1>
+    <p class="muted">Enter your account details to sign in.</p>
+
+    {% if error %}
+    <div class="alert alert-error">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="input-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="name@example.com" required>
+        </div>
+        <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit">Sign In</button>
+    </form>
+
+    <div class="footer-link">
+        Don't have an account? <a href="/signup/">Create One</a>
+    </div>
+{% endblock %}
